@@ -13,7 +13,13 @@ import {
   Sun,
   Moon,
   Briefcase,
+  X,
 } from "lucide-react";
+
+interface SidebarProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
 
 const navigationItems = [
   {
@@ -38,7 +44,7 @@ const navigationItems = [
   },
 ];
 
-export default function Sidebar() {
+export default function Sidebar({ isOpen, onClose }: SidebarProps) {
   const pathname = usePathname();
   const { resolvedTheme, setTheme } = useTheme();
 
@@ -54,23 +60,62 @@ export default function Sidebar() {
 
   return (
     <>
-      <aside className="flex min-h-screen w-64  shrink-0 flex-col border-r bg-white p-5 dark:border-gray-800 dark:bg-gray-950">
+      {/* Mobile overlay */}
+      {isOpen && (
+        <button
+          type="button"
+          aria-label="Close navigation menu"
+          onClick={onClose}
+          className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm md:hidden"
+        />
+      )}
+
+      {/* Sidebar */}
+      <aside
+        id="dashboard-sidebar"
+        aria-label="Main sidebar"
+        aria-hidden={!isOpen ? undefined : undefined}
+        className={`
+          fixed inset-y-0 left-0 z-50
+          flex w-64 flex-col
+          border-r border-gray-200
+          bg-white p-5
+          transition-transform duration-300 ease-in-out
+          dark:border-gray-800 dark:bg-gray-950
+          md:sticky md:top-0 md:z-auto
+          md:min-h-screen md:translate-x-0
+          ${isOpen ? "translate-x-0" : "-translate-x-full"}
+        `}
+      >
         {/* Logo */}
-        <div className="mb-10 flex items-center gap-3 px-2">
-          <div className="rounded-lg bg-blue-600 p-2 text-white">
-            <Briefcase size={22} />
+        <div className="mb-10 flex items-center justify-between px-2">
+          <div className="flex items-center gap-3">
+            <div className="rounded-lg bg-blue-600 p-2 text-white">
+              <Briefcase size={22} />
+            </div>
+
+            <span className="text-xl font-bold tracking-tight text-gray-900 dark:text-white">
+              JobTracker
+            </span>
           </div>
 
-          <span className="text-xl font-bold tracking-tight text-gray-900 dark:text-white">
-            JobTracker
-          </span>
+          {/* Mobile close button */}
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close sidebar"
+            className="rounded-lg p-2 text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-900 md:hidden"
+          >
+            <X size={20} />
+          </button>
         </div>
 
         {/* Navigation */}
         <div className="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-gray-400">
           Workspace
         </div>
-        <nav aria-label="Main navigation" className="space-y-2">
+
+        <nav className="space-y-2">
           {navigationItems.map((item) => {
             const Icon = item.icon;
             const isActive = pathname === item.href;
@@ -80,13 +125,14 @@ export default function Sidebar() {
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
+                onClick={onClose}
                 className={`flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
                   isActive
                     ? "bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400"
                     : "text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-900"
                 }`}
               >
-                <Icon size={20} />
+                <Icon size={19} strokeWidth={1.8} />
                 <span>{item.label}</span>
               </Link>
             );
@@ -95,7 +141,6 @@ export default function Sidebar() {
 
         {/* Bottom section */}
         <div className="mt-auto space-y-5">
-          {/* Theme toggle */}
           <div className="border-t border-gray-200 pt-5 dark:border-gray-800">
             <p className="mb-3 px-2 text-xs font-semibold uppercase tracking-wider text-gray-400">
               Appearance
@@ -110,7 +155,7 @@ export default function Sidebar() {
                   ? `Switch to ${resolvedTheme === "dark" ? "light" : "dark"} theme`
                   : "Change theme"
               }
-              className="flex w-full items-center justify-between rounded-lg border border-gray-200 px-4 py-3 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 disabled:opacity-50 dark:border-gray-800 dark:text-gray-300 dark:hover:bg-gray-900 cursor-pointer"
+              className="flex w-full items-center justify-between rounded-lg border border-gray-200 px-4 py-3 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 disabled:opacity-50 dark:border-gray-800 dark:text-gray-300 dark:hover:bg-gray-900"
             >
               <span className="flex items-center gap-3">
                 {mounted && resolvedTheme === "dark" ? (
@@ -132,7 +177,6 @@ export default function Sidebar() {
             </button>
           </div>
 
-          {/* Footer */}
           <div className="border-t border-gray-200 pt-4 dark:border-gray-800">
             <p className="px-2 text-xs text-gray-400">JobTracker v1.0</p>
           </div>
