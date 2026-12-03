@@ -2,11 +2,14 @@
 
 import { Search, Bell, ChevronDown, UserRound, Menu } from "lucide-react";
 
+import type { RefObject } from "react";
+
 interface HeaderProps {
   onMenuClick: () => void;
+  menuButtonRef: RefObject<HTMLButtonElement | null>;
 }
 
-export default function Header({ onMenuClick }: HeaderProps) {
+export default function Header({ onMenuClick, menuButtonRef }: HeaderProps) {
   return (
     <header className="sticky top-0 z-30 flex h-20 shrink-0 items-center justify-between border-b border-gray-200 bg-white px-4 dark:border-gray-800 dark:bg-gray-950 md:px-8">
       {/* Left section */}
@@ -14,6 +17,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
         {/* Mobile menu button */}
         <button
           type="button"
+          ref={menuButtonRef}
           onClick={onMenuClick}
           aria-label="Open navigation menu"
           aria-controls="dashboard-sidebar"
