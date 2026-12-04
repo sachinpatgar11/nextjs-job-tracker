@@ -1,4 +1,5 @@
 import StatsCard from "@/components/dashboard/StatsCard";
+import RecentApplications from "@/components/dashboard/RecentApplications";
 import {
   BriefcaseBusiness,
   CalendarCheck,
@@ -59,6 +60,7 @@ export default function DashboardPage() {
           />
         ))}
       </div>
+      <RecentApplications />
     </section>
   );
 }
