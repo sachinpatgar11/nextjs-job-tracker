@@ -1,45 +1,6 @@
 import { CalendarDays, ExternalLink } from "lucide-react";
 
-type ApplicationStatus = "Applied" | "Interview" | "Offer" | "Rejected";
-
-interface Application {
-  id: number;
-  company: string;
-  position: string;
-  status: ApplicationStatus;
-  appliedDate: string;
-}
-
-const applications: Application[] = [
-  {
-    id: 1,
-    company: "Google",
-    position: "Frontend Developer",
-    status: "Interview",
-    appliedDate: "2026-12-01",
-  },
-  {
-    id: 2,
-    company: "Microsoft",
-    position: "React Developer",
-    status: "Applied",
-    appliedDate: "2026-11-28",
-  },
-  {
-    id: 3,
-    company: "Amazon",
-    position: "UI Engineer",
-    status: "Rejected",
-    appliedDate: "2026-11-25",
-  },
-  {
-    id: 4,
-    company: "Adobe",
-    position: "Senior Frontend Developer",
-    status: "Offer",
-    appliedDate: "2026-11-22",
-  },
-];
+import { applications, type ApplicationStatus } from "@/data/applications";
 
 const statusStyles: Record<ApplicationStatus, string> = {
   Applied: "bg-blue-50 text-blue-700 dark:bg-blue-500/10 dark:text-blue-400",
