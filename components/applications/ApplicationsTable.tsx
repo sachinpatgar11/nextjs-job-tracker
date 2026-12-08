@@ -14,20 +14,26 @@ const statusStyles = {
 
 export default function ApplicationTable() {
   const [searchTerm, setSearchTerm] = useState("");
+  const [selectedStatus, setSelectedStatus] = useState("All");
 
   const filteredApplications = applications.filter((application) => {
     const searchValue = searchTerm.toLowerCase().trim();
 
-    return (
+    const matchesSearch =
       application.company.toLowerCase().includes(searchValue) ||
-      application.position.toLowerCase().includes(searchValue)
-    );
+      application.position.toLowerCase().includes(searchValue);
+
+    const matchesStatus =
+      selectedStatus === "All" || application.status === selectedStatus;
+
+    return matchesSearch && matchesStatus;
   });
 
   return (
     <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-950">
-      <div className="border-b border-gray-200 p-5 dark:border-gray-800">
-        <div className="relative max-w-md">
+      <div className="flex flex-col gap-3 border-b border-gray-200 bg-gray-50/70 p-4 dark:border-gray-800 dark:bg-gray-900/40 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+        {/* Search */}
+        <div className="relative w-full sm:max-w-md">
           <Search
             size={18}
             className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
@@ -39,8 +45,24 @@ export default function ApplicationTable() {
             onChange={(event) => setSearchTerm(event.target.value)}
             placeholder="Search company or position..."
             aria-label="Search applications by company or position"
-            className="w-full rounded-lg border border-gray-200 bg-white py-2.5 pl-10 pr-4 text-sm text-gray-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
+            className="w-full rounded-lg border border-gray-200 bg-white py-2.5 pl-10 pr-4 text-sm text-gray-900 shadow-sm outline-none transition placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
           />
+        </div>
+
+        {/* Status Filter */}
+        <div className="w-full sm:w-auto">
+          <select
+            value={selectedStatus}
+            onChange={(event) => setSelectedStatus(event.target.value)}
+            aria-label="Filter applications by status"
+            className="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-300 sm:min-w-44"
+          >
+            <option value="All">All Statuses</option>
+            <option value="Applied">Applied</option>
+            <option value="Interview">Interview</option>
+            <option value="Offer">Offer</option>
+            <option value="Rejected">Rejected</option>
+          </select>
         </div>
       </div>
 
