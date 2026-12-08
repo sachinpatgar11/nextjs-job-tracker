@@ -15,25 +15,49 @@ const statusStyles = {
 export default function ApplicationTable() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("All");
+  const [sortBy, setSortBy] = useState("newest");
 
-  const filteredApplications = applications.filter((application) => {
-    const searchValue = searchTerm.toLowerCase().trim();
+  const filteredApplications = applications
+    .filter((application) => {
+      const searchValue = searchTerm.toLowerCase().trim();
 
-    const matchesSearch =
-      application.company.toLowerCase().includes(searchValue) ||
-      application.position.toLowerCase().includes(searchValue);
+      const matchesSearch =
+        application.company.toLowerCase().includes(searchValue) ||
+        application.position.toLowerCase().includes(searchValue);
 
-    const matchesStatus =
-      selectedStatus === "All" || application.status === selectedStatus;
+      const matchesStatus =
+        selectedStatus === "All" || application.status === selectedStatus;
 
-    return matchesSearch && matchesStatus;
-  });
+      return matchesSearch && matchesStatus;
+    })
+    .sort((a, b) => {
+      switch (sortBy) {
+        case "company-asc":
+          return a.company.localeCompare(b.company);
+
+        case "company-desc":
+          return b.company.localeCompare(a.company);
+
+        case "oldest":
+          return (
+            new Date(a.appliedDate).getTime() -
+            new Date(b.appliedDate).getTime()
+          );
+
+        case "newest":
+        default:
+          return (
+            new Date(b.appliedDate).getTime() -
+            new Date(a.appliedDate).getTime()
+          );
+      }
+    });
 
   return (
     <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-950">
-      <div className="flex flex-col gap-3 border-b border-gray-200 bg-gray-50/70 p-4 dark:border-gray-800 dark:bg-gray-900/40 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+      <div className="flex w-full flex-col gap-3 border-b border-gray-200 bg-gray-50/70 p-4 dark:border-gray-800 dark:bg-gray-900/40 sm:flex-row sm:items-center sm:justify-between sm:p-5">
         {/* Search */}
-        <div className="relative w-full sm:max-w-md">
+        <div className="relative w-full sm:max-w-md sm:flex-1">
           <Search
             size={18}
             className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
@@ -49,13 +73,14 @@ export default function ApplicationTable() {
           />
         </div>
 
-        {/* Status Filter */}
-        <div className="w-full sm:w-auto">
+        {/* Filters */}
+        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
+          {/* Status Filter */}
           <select
             value={selectedStatus}
             onChange={(event) => setSelectedStatus(event.target.value)}
             aria-label="Filter applications by status"
-            className="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-300 sm:min-w-44"
+            className="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-300 sm:min-w-40"
           >
             <option value="All">All Statuses</option>
             <option value="Applied">Applied</option>
@@ -63,7 +88,34 @@ export default function ApplicationTable() {
             <option value="Offer">Offer</option>
             <option value="Rejected">Rejected</option>
           </select>
+
+          {/* Sorting */}
+          <select
+            value={sortBy}
+            onChange={(event) => setSortBy(event.target.value)}
+            aria-label="Sort applications"
+            className="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-300 sm:min-w-44"
+          >
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="company-asc">Company (A–Z)</option>
+            <option value="company-desc">Company (Z–A)</option>
+          </select>
         </div>
+      </div>
+
+      <div className="flex items-center justify-between px-5 py-3">
+        <p className="text-sm text-gray-500 dark:text-gray-400">
+          Showing{" "}
+          <span className="font-semibold text-gray-900 dark:text-white">
+            {filteredApplications.length}
+          </span>{" "}
+          of{" "}
+          <span className="font-semibold text-gray-900 dark:text-white">
+            {applications.length}
+          </span>{" "}
+          applications
+        </p>
       </div>
 
       <div className="overflow-x-auto">
