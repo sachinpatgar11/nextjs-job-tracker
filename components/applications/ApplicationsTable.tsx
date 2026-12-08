@@ -1,4 +1,7 @@
-import { CalendarDays } from "lucide-react";
+"use client";
+
+import { useState } from "react";
+import { CalendarDays, Search } from "lucide-react";
 import { applications } from "@/data/applications";
 
 const statusStyles = {
@@ -10,8 +13,37 @@ const statusStyles = {
 };
 
 export default function ApplicationTable() {
+  const [searchTerm, setSearchTerm] = useState("");
+
+  const filteredApplications = applications.filter((application) => {
+    const searchValue = searchTerm.toLowerCase().trim();
+
+    return (
+      application.company.toLowerCase().includes(searchValue) ||
+      application.position.toLowerCase().includes(searchValue)
+    );
+  });
+
   return (
     <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-950">
+      <div className="border-b border-gray-200 p-5 dark:border-gray-800">
+        <div className="relative max-w-md">
+          <Search
+            size={18}
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+          />
+
+          <input
+            type="search"
+            value={searchTerm}
+            onChange={(event) => setSearchTerm(event.target.value)}
+            placeholder="Search company or position..."
+            aria-label="Search applications by company or position"
+            className="w-full rounded-lg border border-gray-200 bg-white py-2.5 pl-10 pr-4 text-sm text-gray-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
+          />
+        </div>
+      </div>
+
       <div className="overflow-x-auto">
         <table className="w-full min-w-175 text-left">
           <thead className="bg-gray-50 text-xs uppercase tracking-wider text-gray-500 dark:bg-gray-900 dark:text-gray-400">
@@ -31,41 +63,52 @@ export default function ApplicationTable() {
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
-            {applications.map((application) => (
-              <tr
-                key={application.id}
-                className="hover:bg-gray-50 dark:hover:bg-gray-900/60"
-              >
-                <td className="whitespace-nowrap px-5 py-4 font-medium text-gray-900 dark:text-white">
-                  {application.company}
-                </td>
+            {filteredApplications.length > 0 ? (
+              filteredApplications.map((application) => (
+                <tr
+                  key={application.id}
+                  className="hover:bg-gray-50 dark:hover:bg-gray-900/60"
+                >
+                  <td className="whitespace-nowrap px-5 py-4 font-medium text-gray-900 dark:text-white">
+                    {application.company}
+                  </td>
 
-                <td className="whitespace-nowrap px-5 py-4 text-sm text-gray-600 dark:text-gray-300">
-                  {application.position}
-                </td>
+                  <td className="whitespace-nowrap px-5 py-4 text-sm text-gray-600 dark:text-gray-300">
+                    {application.position}
+                  </td>
 
-                <td className="whitespace-nowrap px-5 py-4">
-                  <span
-                    className={`rounded-full px-3 py-1 text-xs font-medium ${statusStyles[application.status]}`}
-                  >
-                    {application.status}
-                  </span>
-                </td>
+                  <td className="whitespace-nowrap px-5 py-4">
+                    <span
+                      className={`rounded-full px-3 py-1 text-xs font-medium ${statusStyles[application.status]}`}
+                    >
+                      {application.status}
+                    </span>
+                  </td>
 
-                <td className="whitespace-nowrap px-5 py-4 text-sm text-gray-500 dark:text-gray-400">
-                  <span className="flex items-center gap-2">
-                    <CalendarDays size={15} />
-                    {new Date(
-                      `${application.appliedDate}T00:00:00`,
-                    ).toLocaleDateString("en-IN", {
-                      day: "2-digit",
-                      month: "short",
-                      year: "numeric",
-                    })}
-                  </span>
+                  <td className="whitespace-nowrap px-5 py-4 text-sm text-gray-500 dark:text-gray-400">
+                    <span className="flex items-center gap-2">
+                      <CalendarDays size={15} />
+                      {new Date(
+                        `${application.appliedDate}T00:00:00`,
+                      ).toLocaleDateString("en-IN", {
+                        day: "2-digit",
+                        month: "short",
+                        year: "numeric",
+                      })}
+                    </span>
+                  </td>
+                </tr>
+              ))
+            ) : (
+              <tr>
+                <td
+                  colSpan={4}
+                  className="px-5 py-10 text-center text-sm text-gray-500 dark:text-gray-400"
+                >
+                  No applications found.
                 </td>
               </tr>
-            ))}
+            )}
           </tbody>
         </table>
       </div>
