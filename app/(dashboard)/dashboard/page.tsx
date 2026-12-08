@@ -1,5 +1,6 @@
 import StatsCard from "@/components/dashboard/StatsCard";
 import RecentApplications from "@/components/dashboard/RecentApplications";
+import { applications } from "@/data/applications";
 import {
   BriefcaseBusiness,
   CalendarCheck,
@@ -7,28 +8,42 @@ import {
   XCircle,
 } from "lucide-react";
 
+const totalApplications = applications.length;
+
+const interviewCount = applications.filter(
+  (application) => application.status === "Interview",
+).length;
+
+const offerCount = applications.filter(
+  (application) => application.status === "Offer",
+).length;
+
+const rejectionCount = applications.filter(
+  (application) => application.status === "Rejected",
+).length;
+
 const statistics = [
   {
     title: "Total Applications",
-    value: 24,
+    value: totalApplications,
     icon: BriefcaseBusiness,
     description: "Applications submitted so far",
   },
   {
     title: "Interviews",
-    value: 8,
+    value: interviewCount,
     icon: CalendarCheck,
     description: "Interviews scheduled",
   },
   {
     title: "Offers",
-    value: 3,
+    value: offerCount,
     icon: Trophy,
     description: "Offers received",
   },
   {
     title: "Rejections",
-    value: 5,
+    value: rejectionCount,
     icon: XCircle,
     description: "Applications rejected",
   },
