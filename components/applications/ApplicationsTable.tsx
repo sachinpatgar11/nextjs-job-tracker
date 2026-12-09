@@ -3,11 +3,8 @@
 import { useState, useEffect } from "react";
 import { CalendarDays, Plus, Search } from "lucide-react";
 
-import {
-  applications as initialApplications,
-  type Application,
-  type ApplicationStatus,
-} from "@/data/applications";
+import type { ApplicationStatus } from "@/data/applications";
+import { useApplicationStore } from "@/store/applicationStore";
 
 import AddApplicationModal from "./AddApplicationModal";
 
@@ -20,27 +17,22 @@ const statusStyles: Record<ApplicationStatus, string> = {
 };
 
 export default function ApplicationsTable() {
-  const [applicationList, setApplicationList] =
-    useState<Application[]>(initialApplications);
-
-  const [hasLoaded, setHasLoaded] = useState(false);
-
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("All");
   const [sortBy, setSortBy] = useState("newest");
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const handleAddApplication = (newApplication: Omit<Application, "id">) => {
-    const application: Application = {
-      id: Date.now(),
-      ...newApplication,
-    };
+  const applicationList = useApplicationStore((state) => state.applications);
 
-    setApplicationList((previousApplications) => [
-      application,
-      ...previousApplications,
-    ]);
+  const addApplication = useApplicationStore((state) => state.addApplication);
 
+  const handleAddApplication = (newApplication: {
+    company: string;
+    position: string;
+    status: ApplicationStatus;
+    appliedDate: string;
+  }) => {
+    addApplication(newApplication);
     setIsModalOpen(false);
   };
 
@@ -79,24 +71,6 @@ export default function ApplicationsTable() {
           );
       }
     });
-
-  // Load applications from Local Storage
-  useEffect(() => {
-    const savedApplications = localStorage.getItem("applications");
-
-    if (savedApplications) {
-      setApplicationList(JSON.parse(savedApplications));
-    }
-
-    setHasLoaded(true);
-  }, []);
-
-  // Save applications to Local Storage
-  useEffect(() => {
-    if (!hasLoaded) return;
-
-    localStorage.setItem("applications", JSON.stringify(applicationList));
-  }, [applicationList, hasLoaded]);
 
   return (
     <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-950">
