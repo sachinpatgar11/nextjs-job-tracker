@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { CalendarDays, Plus, Search } from "lucide-react";
 
 import {
@@ -22,6 +22,8 @@ const statusStyles: Record<ApplicationStatus, string> = {
 export default function ApplicationsTable() {
   const [applicationList, setApplicationList] =
     useState<Application[]>(initialApplications);
+
+  const [hasLoaded, setHasLoaded] = useState(false);
 
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("All");
@@ -77,6 +79,24 @@ export default function ApplicationsTable() {
           );
       }
     });
+
+  // Load applications from Local Storage
+  useEffect(() => {
+    const savedApplications = localStorage.getItem("applications");
+
+    if (savedApplications) {
+      setApplicationList(JSON.parse(savedApplications));
+    }
+
+    setHasLoaded(true);
+  }, []);
+
+  // Save applications to Local Storage
+  useEffect(() => {
+    if (!hasLoaded) return;
+
+    localStorage.setItem("applications", JSON.stringify(applicationList));
+  }, [applicationList, hasLoaded]);
 
   return (
     <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-950">
