@@ -69,6 +69,13 @@ export default function AddApplicationModal({
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
+    const trimmedCompany = company.trim();
+    const trimmedPosition = position.trim();
+
+    if (!trimmedCompany || !trimmedPosition) {
+      return;
+    }
+
     onSubmit({
       company: company.trim(),
       position: position.trim(),
