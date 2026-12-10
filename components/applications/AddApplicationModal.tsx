@@ -2,24 +2,22 @@
 
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
-import type { ApplicationStatus } from "@/data/applications";
 
-interface AddApplicationModalProps {
+import type { Application, ApplicationStatus } from "@/data/applications";
+
+interface ApplicationModalProps {
   isOpen: boolean;
+  application: Application | null;
   onClose: () => void;
-  onSubmit: (application: {
-    company: string;
-    position: string;
-    status: ApplicationStatus;
-    appliedDate: string;
-  }) => void;
+  onSubmit: (application: Omit<Application, "id">) => void;
 }
 
 export default function AddApplicationModal({
   isOpen,
+  application,
   onClose,
   onSubmit,
-}: AddApplicationModalProps) {
+}: ApplicationModalProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -28,10 +26,28 @@ export default function AddApplicationModal({
   const [status, setStatus] = useState<ApplicationStatus>("Applied");
   const [appliedDate, setAppliedDate] = useState("");
 
+  // Populate the form when editing, or reset it when adding.
   useEffect(() => {
     if (!isOpen) return;
 
+    if (application) {
+      setCompany(application.company);
+      setPosition(application.position);
+      setStatus(application.status);
+      setAppliedDate(application.appliedDate);
+    } else {
+      setCompany("");
+      setPosition("");
+      setStatus("Applied");
+      setAppliedDate("");
+    }
+
     closeButtonRef.current?.focus();
+  }, [isOpen, application]);
+
+  // Keyboard accessibility
+  useEffect(() => {
+    if (!isOpen) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -72,24 +88,19 @@ export default function AddApplicationModal({
     const trimmedCompany = company.trim();
     const trimmedPosition = position.trim();
 
-    if (!trimmedCompany || !trimmedPosition) {
-      return;
-    }
+    if (!trimmedCompany || !trimmedPosition) return;
 
     onSubmit({
-      company: company.trim(),
-      position: position.trim(),
+      company: trimmedCompany,
+      position: trimmedPosition,
       status,
       appliedDate,
     });
-
-    setCompany("");
-    setPosition("");
-    setStatus("Applied");
-    setAppliedDate("");
   };
 
   if (!isOpen) return null;
+
+  const isEditing = Boolean(application);
 
   return (
     <div
@@ -104,21 +115,23 @@ export default function AddApplicationModal({
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
-        aria-labelledby="add-application-title"
+        aria-labelledby="application-modal-title"
         className="w-full max-w-lg rounded-xl border border-gray-200 bg-white shadow-xl dark:border-gray-800 dark:bg-gray-950"
       >
         {/* Header */}
         <div className="flex items-center justify-between border-b border-gray-200 px-6 py-4 dark:border-gray-800">
           <div>
             <h2
-              id="add-application-title"
+              id="application-modal-title"
               className="text-lg font-semibold text-gray-900 dark:text-white"
             >
-              Add Application
+              {isEditing ? "Edit Application" : "Add Application"}
             </h2>
 
             <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-              Add a new job application to your tracker.
+              {isEditing
+                ? "Update your job application details."
+                : "Add a new job application to your tracker."}
             </p>
           </div>
 
@@ -150,7 +163,7 @@ export default function AddApplicationModal({
               onChange={(event) => setCompany(event.target.value)}
               placeholder="e.g. Google"
               required
-              className="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
+              className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
             />
           </div>
 
@@ -169,7 +182,7 @@ export default function AddApplicationModal({
               onChange={(event) => setPosition(event.target.value)}
               placeholder="e.g. Frontend Developer"
               required
-              className="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
+              className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
             />
           </div>
 
@@ -187,7 +200,7 @@ export default function AddApplicationModal({
               onChange={(event) =>
                 setStatus(event.target.value as ApplicationStatus)
               }
-              className="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
+              className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
             >
               <option value="Applied">Applied</option>
               <option value="Interview">Interview</option>
@@ -210,15 +223,16 @@ export default function AddApplicationModal({
               value={appliedDate}
               onChange={(event) => setAppliedDate(event.target.value)}
               required
-              className="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
+              className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
             />
           </div>
 
+          {/* Footer */}
           <div className="flex justify-end gap-3 border-t border-gray-200 pt-5 dark:border-gray-800">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-900"
+              className="rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-900"
             >
               Cancel
             </button>
@@ -227,7 +241,7 @@ export default function AddApplicationModal({
               type="submit"
               className="rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700"
             >
-              Add Application
+              {isEditing ? "Save Changes" : "Add Application"}
             </button>
           </div>
         </form>
