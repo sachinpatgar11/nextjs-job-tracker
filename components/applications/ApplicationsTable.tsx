@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { CalendarDays, Plus, Search, Pencil, Trash2 } from "lucide-react";
 
-import type { ApplicationStatus } from "@/data/applications";
+import type { Application, ApplicationStatus } from "@/data/applications";
 import { useApplicationStore } from "@/store/applicationStore";
 
 import AddApplicationModal from "./AddApplicationModal";
@@ -21,6 +21,8 @@ export default function ApplicationsTable() {
   const [selectedStatus, setSelectedStatus] = useState("All");
   const [sortBy, setSortBy] = useState("newest");
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedApplication, setSelectedApplication] =
+    useState<Application | null>(null);
 
   const applicationList = useApplicationStore((state) => state.applications);
 
@@ -42,6 +44,20 @@ export default function ApplicationsTable() {
   }) => {
     addApplication(newApplication);
     setIsModalOpen(false);
+  };
+
+  const handleEditApplication = (application: Application) => {
+    setSelectedApplication(application);
+    setIsModalOpen(true);
+  };
+
+  const handleUpdateApplication = (updatedData: Omit<Application, "id">) => {
+    if (!selectedApplication) return;
+
+    updateApplication(selectedApplication.id, updatedData);
+
+    setIsModalOpen(false);
+    setSelectedApplication(null);
   };
 
   const handleDeleteApplication = (id: number) => {
@@ -226,6 +242,7 @@ export default function ApplicationsTable() {
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
+                        onClick={() => handleEditApplication(application)}
                         aria-label={`Edit ${application.company} application`}
                         className="rounded-lg p-2 text-blue-600 transition hover:bg-blue-50 dark:text-blue-400 dark:hover:bg-blue-500/10"
                       >
@@ -261,8 +278,14 @@ export default function ApplicationsTable() {
       {/* Add Application Modal */}
       <AddApplicationModal
         isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        onSubmit={handleAddApplication}
+        application={selectedApplication}
+        onClose={() => {
+          setIsModalOpen(false);
+          setSelectedApplication(null);
+        }}
+        onSubmit={
+          selectedApplication ? handleUpdateApplication : handleAddApplication
+        }
       />
     </div>
   );
