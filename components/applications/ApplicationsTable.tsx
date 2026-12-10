@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { CalendarDays, Plus, Search } from "lucide-react";
+import { useState } from "react";
+import { CalendarDays, Plus, Search, Pencil, Trash2 } from "lucide-react";
 
 import type { ApplicationStatus } from "@/data/applications";
 import { useApplicationStore } from "@/store/applicationStore";
@@ -26,6 +26,14 @@ export default function ApplicationsTable() {
 
   const addApplication = useApplicationStore((state) => state.addApplication);
 
+  const updateApplication = useApplicationStore(
+    (state) => state.updateApplication,
+  );
+
+  const deleteApplication = useApplicationStore(
+    (state) => state.deleteApplication,
+  );
+
   const handleAddApplication = (newApplication: {
     company: string;
     position: string;
@@ -34,6 +42,16 @@ export default function ApplicationsTable() {
   }) => {
     addApplication(newApplication);
     setIsModalOpen(false);
+  };
+
+  const handleDeleteApplication = (id: number) => {
+    const confirmed = window.confirm(
+      "Are you sure you want to delete this application?",
+    );
+
+    if (!confirmed) return;
+
+    deleteApplication(id);
   };
 
   const filteredApplications = applicationList
@@ -166,6 +184,9 @@ export default function ApplicationsTable() {
               <th className="px-5 py-3 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
                 Applied Date
               </th>
+              <th className="px-5 py-3 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                Actions
+              </th>
             </tr>
           </thead>
 
@@ -200,12 +221,33 @@ export default function ApplicationsTable() {
                       )}
                     </div>
                   </td>
+
+                  <td className="px-5 py-4">
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        aria-label={`Edit ${application.company} application`}
+                        className="rounded-lg p-2 text-blue-600 transition hover:bg-blue-50 dark:text-blue-400 dark:hover:bg-blue-500/10"
+                      >
+                        <Pencil size={16} />
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteApplication(application.id)}
+                        aria-label={`Delete ${application.company} application`}
+                        className="rounded-lg p-2 text-red-600 transition hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-500/10"
+                      >
+                        <Trash2 size={16} />
+                      </button>
+                    </div>
+                  </td>
                 </tr>
               ))
             ) : (
               <tr>
                 <td
-                  colSpan={4}
+                  colSpan={5}
                   className="px-5 py-12 text-center text-sm text-gray-500 dark:text-gray-400"
                 >
                   No applications found.
