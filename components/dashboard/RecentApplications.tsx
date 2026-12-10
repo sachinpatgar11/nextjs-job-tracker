@@ -1,6 +1,9 @@
+"use client";
+
 import { CalendarDays, ExternalLink } from "lucide-react";
 
-import { applications, type ApplicationStatus } from "@/data/applications";
+import type { ApplicationStatus } from "@/data/applications";
+import { useApplicationStore } from "@/store/applicationStore";
 
 const statusStyles: Record<ApplicationStatus, string> = {
   Applied: "bg-blue-50 text-blue-700 dark:bg-blue-500/10 dark:text-blue-400",
@@ -11,6 +14,8 @@ const statusStyles: Record<ApplicationStatus, string> = {
 };
 
 export default function RecentApplications() {
+  const applications = useApplicationStore((state) => state.applications);
+
   return (
     <>
       <section className="mt-8 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-950">
