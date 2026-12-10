@@ -10,6 +10,13 @@ interface ApplicationStore {
   applications: Application[];
 
   addApplication: (application: Omit<Application, "id">) => void;
+
+  updateApplication: (
+    id: number,
+    updatedData: Partial<Omit<Application, "id">>,
+  ) => void;
+
+  deleteApplication: (id: number) => void;
 }
 
 export const useApplicationStore = create<ApplicationStore>()(
@@ -26,6 +33,22 @@ export const useApplicationStore = create<ApplicationStore>()(
             },
             ...state.applications,
           ],
+        })),
+
+      updateApplication: (id, updatedData) =>
+        set((state) => ({
+          applications: state.applications.map((application) =>
+            application.id === id
+              ? { ...application, ...updatedData }
+              : application,
+          ),
+        })),
+
+      deleteApplication: (id) =>
+        set((state) => ({
+          applications: state.applications.filter(
+            (application) => application.id !== id,
+          ),
         })),
     }),
     {
