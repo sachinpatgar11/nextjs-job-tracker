@@ -69,6 +69,60 @@ export default function ApplicationDetails() {
               {new Date(application.appliedDate).toLocaleDateString("en-IN")}
             </p>
           </div>
+
+          <div>
+            <p className="text-sm text-gray-500 dark:text-gray-400">
+              Job Location
+            </p>
+            <p className="mt-1 font-medium text-gray-900 dark:text-white">
+              {application.location ?? "Not provided"}
+            </p>
+          </div>
+
+          <div>
+            <p className="text-sm text-gray-500 dark:text-gray-400">
+              Employment Type
+            </p>
+            <p className="mt-1 font-medium text-gray-900 dark:text-white">
+              {application.employmentType ?? "Not provided"}
+            </p>
+          </div>
+
+          <div>
+            <p className="text-sm text-gray-500 dark:text-gray-400">
+              Salary Range
+            </p>
+            <p className="mt-1 font-medium text-gray-900 dark:text-white">
+              {application.salaryRange ?? "Not provided"}
+            </p>
+          </div>
+
+          <div>
+            <p className="text-sm text-gray-500 dark:text-gray-400">
+              Job Posting
+            </p>
+            {application.jobUrl ? (
+              <a
+                href={application.jobUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 inline-block font-medium text-blue-600 hover:underline dark:text-blue-400"
+              >
+                View Job Posting
+              </a>
+            ) : (
+              <p className="mt-1 font-medium text-gray-900 dark:text-white">
+                Not provided
+              </p>
+            )}
+          </div>
+
+          <div className="sm:col-span-2">
+            <p className="text-sm text-gray-500 dark:text-gray-400">Notes</p>
+            <p className="mt-1 whitespace-pre-wrap font-medium text-gray-900 dark:text-white">
+              {application.notes ?? "Not provided"}
+            </p>
+          </div>
         </div>
       </div>
     </section>
