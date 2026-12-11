@@ -6,6 +6,11 @@ export interface Application {
   position: string;
   status: ApplicationStatus;
   appliedDate: string;
+  location: string;
+  employmentType: "Full-time" | "Part-time" | "Contract" | "Internship";
+  jobUrl: string;
+  salaryRange: string;
+  notes: string;
 }
 
 export const applications: Application[] = [
@@ -15,6 +20,11 @@ export const applications: Application[] = [
     position: "Frontend Developer",
     status: "Interview",
     appliedDate: "2026-12-01",
+    location: "Bangalore",
+    employmentType: "Full-time",
+    jobUrl: "https://careers.google.com/",
+    salaryRange: "₹12–18 LPA",
+    notes: "Technical interview scheduled.",
   },
   {
     id: 2,
@@ -22,6 +32,11 @@ export const applications: Application[] = [
     position: "React Developer",
     status: "Applied",
     appliedDate: "2026-11-28",
+    location: "Bangalore",
+    employmentType: "Full-time",
+    jobUrl: "https://careers.google.com/",
+    salaryRange: "₹12–18 LPA",
+    notes: "Technical interview scheduled.",
   },
   {
     id: 3,
@@ -29,6 +44,11 @@ export const applications: Application[] = [
     position: "UI Engineer",
     status: "Rejected",
     appliedDate: "2026-11-25",
+    location: "Bangalore",
+    employmentType: "Full-time",
+    jobUrl: "https://careers.google.com/",
+    salaryRange: "₹12–18 LPA",
+    notes: "Technical interview scheduled.",
   },
   {
     id: 4,
@@ -36,5 +56,10 @@ export const applications: Application[] = [
     position: "Senior Frontend Developer",
     status: "Offer",
     appliedDate: "2026-11-22",
+    location: "Bangalore",
+    employmentType: "Full-time",
+    jobUrl: "https://careers.google.com/",
+    salaryRange: "₹12–18 LPA",
+    notes: "Technical interview scheduled.",
   },
 ];
