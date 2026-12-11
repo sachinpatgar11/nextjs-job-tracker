@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { CalendarDays, Plus, Search, Pencil, Trash2 } from "lucide-react";
 
 import type { Application, ApplicationStatus } from "@/data/applications";
@@ -113,7 +114,7 @@ export default function ApplicationsTable() {
         <button
           type="button"
           onClick={() => setIsModalOpen(true)}
-          className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700"
+          className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700 cursor-pointer"
         >
           <Plus size={18} />
           Add Application
@@ -145,7 +146,7 @@ export default function ApplicationsTable() {
             value={selectedStatus}
             onChange={(event) => setSelectedStatus(event.target.value)}
             aria-label="Filter applications by status"
-            className="rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-700 outline-none transition focus:border-blue-500 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-300 sm:min-w-40"
+            className="rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-700 outline-none transition focus:border-blue-500 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-300 sm:min-w-40 cursor-pointer"
           >
             <option value="All">All Statuses</option>
             <option value="Applied">Applied</option>
@@ -158,7 +159,7 @@ export default function ApplicationsTable() {
             value={sortBy}
             onChange={(event) => setSortBy(event.target.value)}
             aria-label="Sort applications"
-            className="rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-700 outline-none transition focus:border-blue-500 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-300 sm:min-w-44"
+            className="rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-700 outline-none transition focus:border-blue-500 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-300 sm:min-w-44 cursor-pointer"
           >
             <option value="newest">Newest First</option>
             <option value="oldest">Oldest First</option>
@@ -214,7 +215,12 @@ export default function ApplicationsTable() {
                   className="transition hover:bg-gray-50 dark:hover:bg-gray-900/40"
                 >
                   <td className="px-5 py-4 text-sm font-medium text-gray-900 dark:text-white">
-                    {application.company}
+                    <Link
+                      href={`/applications/${application.id}`}
+                      className="font-medium text-blue-600 hover:underline dark:text-blue-400"
+                    >
+                      {application.company}
+                    </Link>
                   </td>
 
                   <td className="px-5 py-4 text-sm text-gray-600 dark:text-gray-300">
@@ -244,7 +250,7 @@ export default function ApplicationsTable() {
                         type="button"
                         onClick={() => handleEditApplication(application)}
                         aria-label={`Edit ${application.company} application`}
-                        className="rounded-lg p-2 text-blue-600 transition hover:bg-blue-50 dark:text-blue-400 dark:hover:bg-blue-500/10"
+                        className="rounded-lg p-2 text-blue-600 transition hover:bg-blue-50 dark:text-blue-400 dark:hover:bg-blue-500/10 cursor-pointer"
                       >
                         <Pencil size={16} />
                       </button>
@@ -253,7 +259,7 @@ export default function ApplicationsTable() {
                         type="button"
                         onClick={() => handleDeleteApplication(application.id)}
                         aria-label={`Delete ${application.company} application`}
-                        className="rounded-lg p-2 text-red-600 transition hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-500/10"
+                        className="rounded-lg p-2 text-red-600 transition hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-500/10 cursor-pointer"
                       >
                         <Trash2 size={16} />
                       </button>
