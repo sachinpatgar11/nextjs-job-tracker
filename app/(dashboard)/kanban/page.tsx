@@ -1,3 +1,5 @@
+import KanbanBoard from "@/components/kanban/KanbanBoard";
+
 export default function KanbanPage() {
   return (
     <section>
@@ -11,9 +13,7 @@ export default function KanbanPage() {
         </p>
       </div>
 
-      <p className="text-sm text-gray-500 dark:text-gray-400">
-        Kanban board coming soon...
-      </p>
+      <KanbanBoard />
     </section>
   );
 }
