@@ -14,6 +14,7 @@ import {
   Moon,
   Briefcase,
   X,
+  Columns3,
 } from "lucide-react";
 
 interface SidebarProps {
@@ -31,6 +32,11 @@ const navigationItems = [
     label: "Applications",
     href: "/applications",
     icon: BriefcaseBusiness,
+  },
+  {
+    label: "Kanban Board",
+    href: "/kanban",
+    icon: Columns3,
   },
   {
     label: "Analytics",
