@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useApplicationStore } from "@/store/applicationStore";
 import type { ApplicationStatus } from "@/data/applications";
 
@@ -55,9 +56,12 @@ export default function KanbanBoard() {
                     key={application.id}
                     className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-950"
                   >
-                    <h3 className="font-medium text-gray-900 dark:text-white">
+                    <Link
+                      href={`/applications/${application.id}`}
+                      className="font-medium text-blue-600 hover:underline dark:text-blue-400"
+                    >
                       {application.company}
-                    </h3>
+                    </Link>
 
                     <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
                       {application.position}
