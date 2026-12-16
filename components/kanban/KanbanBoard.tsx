@@ -16,6 +16,10 @@ const columns: {
 export default function KanbanBoard() {
   const applications = useApplicationStore((state) => state.applications);
 
+  const updateApplication = useApplicationStore(
+    (state) => state.updateApplication,
+  );
+
   return (
     <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
       {columns.map((column) => {
@@ -28,6 +32,7 @@ export default function KanbanBoard() {
             key={column.title}
             className={`rounded-xl border border-gray-200 border-t-4 ${column.color} bg-gray-50 p-4 dark:border-gray-800 dark:bg-gray-900`}
           >
+            {/* Column Header */}
             <div className="mb-4 flex items-center justify-between">
               <h2 className="font-semibold text-gray-900 dark:text-white">
                 {column.title}
@@ -38,6 +43,7 @@ export default function KanbanBoard() {
               </span>
             </div>
 
+            {/* Application Cards */}
             <div className="space-y-3">
               {columnApplications.length === 0 ? (
                 <p className="rounded-lg border border-dashed border-gray-300 p-4 text-center text-sm text-gray-500 dark:border-gray-700">
@@ -64,6 +70,27 @@ export default function KanbanBoard() {
                           )
                         : "Date not provided"}
                     </p>
+
+                    {/* Update Application Status */}
+                    <select
+                      value={application.status}
+                      onChange={(event) =>
+                        updateApplication(application.id, {
+                          status: event.target.value as ApplicationStatus,
+                        })
+                      }
+                      aria-label={`Change status for ${application.company}`}
+                      className="mt-3 w-full cursor-pointer rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 outline-none focus:ring-2 focus:ring-blue-500 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200"
+                    >
+                      {columns.map((statusColumn) => (
+                        <option
+                          key={statusColumn.title}
+                          value={statusColumn.title}
+                        >
+                          {statusColumn.title}
+                        </option>
+                      ))}
+                    </select>
                   </div>
                 ))
               )}
