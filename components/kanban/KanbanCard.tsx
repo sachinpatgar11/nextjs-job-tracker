@@ -16,6 +16,9 @@ export default function KanbanCard({ application, children }: KanbanCardProps) {
   const { attributes, listeners, setNodeRef, transform, isDragging } =
     useDraggable({
       id: application.id,
+      data: {
+        status: application.status,
+      },
     });
 
   const style = {
