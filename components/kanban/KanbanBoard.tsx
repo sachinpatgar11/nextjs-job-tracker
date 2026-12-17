@@ -1,6 +1,14 @@
 "use client";
 
-import { DndContext, type DragEndEvent } from "@dnd-kit/core";
+import {
+  DndContext,
+  KeyboardSensor,
+  PointerSensor,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+} from "@dnd-kit/core";
+import { sortableKeyboardCoordinates } from "@dnd-kit/sortable";
 
 import { useApplicationStore } from "@/store/applicationStore";
 import type { ApplicationStatus } from "@/data/applications";
@@ -20,6 +28,17 @@ const columns: {
 
 export default function KanbanBoard() {
   const applications = useApplicationStore((state) => state.applications);
+
+  const sensors = useSensors(
+    useSensor(PointerSensor, {
+      activationConstraint: {
+        distance: 8,
+      },
+    }),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    }),
+  );
 
   const updateApplication = useApplicationStore(
     (state) => state.updateApplication,
@@ -43,7 +62,7 @@ export default function KanbanBoard() {
   };
 
   return (
-    <DndContext onDragEnd={handleDragEnd}>
+    <DndContext sensors={sensors} onDragEnd={handleDragEnd}>
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
         {columns.map((column) => {
           const columnApplications = applications.filter(
