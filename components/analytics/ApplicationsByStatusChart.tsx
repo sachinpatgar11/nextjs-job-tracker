@@ -9,8 +9,8 @@ import {
   Tooltip,
 } from "recharts";
 
-import { useApplicationStore } from "@/store/applicationStore";
 import type { ApplicationStatus } from "@/data/applications";
+import type { Application } from "@/data/applications";
 
 const statusColors: Record<ApplicationStatus, string> = {
   Applied: "#3b82f6",
@@ -26,9 +26,11 @@ const statuses: ApplicationStatus[] = [
   "Rejected",
 ];
 
-export default function ApplicationsByStatusChart() {
-  const applications = useApplicationStore((state) => state.applications);
+interface Props {
+  applications: Application[];
+}
 
+export default function ApplicationsByStatusChart({ applications }: Props) {
   const chartData = statuses.map((status) => ({
     status,
     count: applications.filter((application) => application.status === status)

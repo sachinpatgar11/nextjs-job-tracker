@@ -2,11 +2,13 @@
 
 import { CalendarCheck, Trophy, XCircle } from "lucide-react";
 
-import { useApplicationStore } from "@/store/applicationStore";
+import type { Application } from "@/data/applications";
 
-export default function ConversionStats() {
-  const applications = useApplicationStore((state) => state.applications);
+interface Props {
+  applications: Application[];
+}
 
+export default function ConversionStats({ applications }: Props) {
   const totalApplications = applications.length;
 
   const interviewCount = applications.filter(

@@ -10,11 +10,13 @@ import {
   YAxis,
 } from "recharts";
 
-import { useApplicationStore } from "@/store/applicationStore";
+import type { Application } from "@/data/applications";
 
-export default function ApplicationsOverTimeChart() {
-  const applications = useApplicationStore((state) => state.applications);
+interface Props {
+  applications: Application[];
+}
 
+export default function ApplicationsOverTimeChart({ applications }: Props) {
   const groupedApplications = applications.reduce<Record<string, number>>(
     (result, application) => {
       const date = application.appliedDate;
