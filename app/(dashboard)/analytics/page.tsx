@@ -1,5 +1,6 @@
 import ApplicationsByStatusChart from "@/components/analytics/ApplicationsByStatusChart";
 import ApplicationsOverTimeChart from "@/components/analytics/ApplicationsOverTimeChart";
+import ConversionStats from "@/components/analytics/ConversionStats";
 
 export default function AnalyticsPage() {
   return (
@@ -14,7 +15,9 @@ export default function AnalyticsPage() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
+      <ConversionStats />
+
+      <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-2">
         <ApplicationsByStatusChart />
         <ApplicationsOverTimeChart />
       </div>
